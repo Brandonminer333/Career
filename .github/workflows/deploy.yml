@@ -100,7 +100,7 @@ jobs:
           path: resume-artifact
 
       - name: Place resume in site dist
-        run: cp resume-artifact/brandon-miner-resume.pdf portfolio/dist/resume.pdf
+        run: cp resume-artifact/brandon-miner-resume.pdf portfolio/dist/brandon-miner-resume.pdf
 
       - name: Deploy portfolio to Brandonminer333.github.io
         uses: peaceiris/actions-gh-pages@v4
