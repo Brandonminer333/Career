@@ -6,6 +6,7 @@ on:
     paths:
       - config.json
       - scripts/**
+      - resume/**
       - portfolio/**
       - .github/workflows/deploy.yml
   workflow_dispatch:
@@ -14,7 +15,7 @@ permissions:
   contents: read
 
 jobs:
-  generate-and-deploy:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,13 +31,76 @@ jobs:
           cache-dependency-path: portfolio/package-lock.json
 
       - name: Generate profile README
-        run: python scripts/generate.py
+        run: python scripts/generate-readme.py
 
       - name: Build Astro site
         working-directory: portfolio
         run: |
           npm ci
           npm run build
+
+      - name: Upload site dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: portfolio/dist
+
+      - name: Upload profile README
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-readme
+          path: dist/profile/README.md
+
+  compile-resume:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra
+
+      - name: Generate resume LaTeX
+        run: python scripts/generate-latex.py
+
+      - name: Compile resume PDF
+        working-directory: resume
+        run: pdflatex -interaction=nonstopmode brandon-miner-resume.tex
+
+      - name: Upload resume PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdf
+          path: resume/brandon-miner-resume.pdf
+
+  deploy:
+    needs: [site, compile-resume]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download site dist
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: portfolio/dist
+
+      - name: Download resume PDF
+        uses: actions/download-artifact@v4
+        with:
+          name: resume-pdf
+          path: resume-artifact
+
+      - name: Place resume in site dist
+        run: cp resume-artifact/brandon-miner-resume.pdf portfolio/dist/resume.pdf
 
       - name: Deploy portfolio to Brandonminer333.github.io
         uses: peaceiris/actions-gh-pages@v4
@@ -49,6 +113,12 @@ jobs:
           force_orphan: true
           commit_message: "Deploy portfolio from Career@${{ github.sha }}"
 
+      - name: Download profile README
+        uses: actions/download-artifact@v4
+        with:
+          name: profile-readme
+          path: profile-artifact
+
       - name: Check out profile repo
         uses: actions/checkout@v4
         with:
@@ -59,7 +129,7 @@ jobs:
       - name: Push profile README
         working-directory: profile-repo
         run: |
-          cp ../dist/profile/README.md README.md
+          cp ../profile-artifact/README.md README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md

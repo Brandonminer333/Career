@@ -3,7 +3,7 @@
     "name": "Brandon Miner",
     "handle": "Brandonminer333",
     "title": "Data Scientist",
-    "tagline": "Building data systems and ML products end-to-end.",
+    "summary": "Data Scientist with 2+ years of experience building end-to-end data pipelines, ML triage systems, and HIPAA/FERPA-aware analytics for nonprofit and civil rights teams.",
     "location": "Oakland, CA",
     "email": "brandonm333@gmail.com",
     "company": "Safe Passages",
@@ -59,20 +59,12 @@
       "start": "August 2026",
       "end": "present",
       "bullets": [
-        "Refactored a legacy Zoho Creator case management system, normalizing client data and converting the app into a HIPAA Compliant data system.",
-        "Automated the end-to-end data workflow as a data pipeline, eliminating manual data entry previously required of every member of an 8+ person team.",
-        "Redesigned the bi-weekly survey with tuned questions to shorten completion time while preserving data quality; deployed it through the required legacy system to 30+ AmeriCorps members."
-      ]
-    },
-    {
-      "org": "HRDAG",
-      "role": "Data Scientist - Volunteer",
-      "location": "San Francisco, CA",
-      "start": "June 2026",
-      "end": "September 2026",
-      "bullets": [
-        "Refactored legacy code to replace a poorly suited software choice with Ray, which fits the project's software and data pipeline more precisely.",
-        "Conducted distribution analysis to identify optimal strata for post-stratification of the golden evaluation dataset."
+        "Refactored a legacy Zoho Creator case management system into a normalized client-hub architecture, migrating nested subforms to standalone forms keyed on a permanent Client ID via Deluge batch workflows.",
+        "Secured client data with field-level ePHI/PII tagging, encryption, and team-based permissions.",
+        "Automated client intake for an 8+ person team, replacing Excel lookups and copy-paste entry with search pages that match on name and date of birth, prevent duplicate Face Sheets, and prefill downstream forms.",
+        "Digitized the paper-based HHIP grant program into auditable Zoho forms and award-letter tracking.",
+        "Built a FERPA-safe Python pipeline that aggregates the latest Aeries data into normalized CSV tables, loaded into Zoho Creator and surfaced in Zoho Analytics dashboards for per-school ADA, demographic trends, and program reporting, used by the CEO and site coordinators.",
+        "Automated weekly America Learns audits for the AmeriCorps cohort, cutting each run from ~1 hr to a few minutes; checks timesheet completeness, data-entry requirements, cohort size, and duplicate students across cohorts, and tracks progress toward enrollment goals."
       ]
     },
     {
@@ -80,12 +72,12 @@
       "role": "Data Scientist",
       "location": "San Francisco, CA",
       "start": "September 2025",
-      "end": "June 2026",
+      "end": "September 2026",
       "bullets": [
-        "Owned end-to-end delivery of a production ML inference platform (Python, FastAPI, MySQL, Docker) deployed directly on client hardware, from requirements gathering through deployment, eliminating 300+ hours of manual review per monthly cycle.",
-        "Embedded with non-technical stakeholders to translate operational needs into a GPU-accelerated ETL & inference pipeline using FFmpeg & Whisper ASR, processing 600+ videos per month with zero cloud dependency.",
-        "Architected & shipped a multi-stage NLP classification system combining LLM-assisted auto-labeling, iterative fine-tuning, & structured output parsing, delivering audit-ready signals directly to end-users.",
-        "Deployed the full ML stack on a private-server FastAPI backend with a React.js web frontend, enabling non-technical civil rights investigators to run inference without engineering support."
+        "One of three developers on a body-worn camera traffic-stop auditor for a civil rights settlement; designed the architecture and model stack and built the Ray orchestration DAG, MySQL metadata layer, and classifier suite to triage 300+ stops/month for human review (recall over precision; system never decides compliance).",
+        "Shipped a private-GPU transcription pipeline (FFmpeg, pyannote diarization, Whisper large-v3) that merges speaker-attributed, timestamped transcripts and identifies the officer speaker, with zero cloud dependency under strict PII/data-use constraints.",
+        "Built zero-shot audit classifiers (BART-MNLI, Flan-T5) against settlement requirements; tracked transcript-rendering experiments in MLflow and, with denoising and diarization, improved average accuracy 13.5% relative to a ~50% baseline on an attorney-labeled golden dataset (~120 videos).",
+        "Delivered a lightweight web app so attorneys and the independent auditor can stream footage and review ranked stops without downloading full batches."
       ]
     },
     {
@@ -95,8 +87,8 @@
       "start": "March 2023",
       "end": "May 2025",
       "bullets": [
-        "Led a cross-functional team of 4 analysts to build data pipelines & deliver analytical products to government stakeholders, translating messy public datasets into actionable policy insights.",
-        "Designed & deployed an end-to-end data standardization pipeline combining iterative web scraping & text normalization; applied regression modeling to find that each 1% reduction in police staffing was associated with a 19.7% increase in police wages, and presented findings to county officials.",
+        "Led a team of 4 analysts, assigning tasks and reviewing code and results, to deliver data pipelines and analytical products for government stakeholders and taxpayers.",
+        "Built an end-to-end data standardization pipeline (iterative web scraping, text normalization) and applied regression modeling to find that each 1% reduction in police staffing was associated with a 19.7% increase in police wages, and presented findings to county officials.",
         "Applied mixed-effects regression with VIF-based multicollinearity reduction to regional homelessness expenditure data, surfacing high-impact interventions to guide resource allocation for program leadership."
       ]
     }

@@ -15,18 +15,26 @@ def load_config() -> dict:
     return json.loads(CONFIG_PATH.read_text())
 
 
+def normalize_url(url: str) -> str:
+    if url.startswith(("http://", "https://")):
+        return url
+    return f"https://{url}"
+
+
 def render_readme(cfg: dict) -> str:
     p = cfg["profile"]
+    links = p["links"]
+    summary = p.get("summary") or p.get("tagline", "")
     lines = [
         f"# Hi, I'm {p['name']}",
         "",
-        f"**{p['title']}** — {p['tagline']}",
+        f"**{p['title']}** — {summary}",
         "",
         f"Based in **{p['location']}**.",
         "",
-        f"- [GitHub]({p['links']['github']})",
-        f"- [Portfolio]({p['links']['portfolio']})",
-        f"- [LinkedIn]({p['links']['linkedin']})",
+        f"- [GitHub]({normalize_url(links['github'])})",
+        f"- [Portfolio]({normalize_url(links['portfolio'])})",
+        f"- [LinkedIn]({normalize_url(links['linkedin'])})",
         "",
         "---",
         "",
