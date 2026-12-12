@@ -32,16 +32,16 @@
   "projects": [
     {
       "name": "Expanded Learning Attendance Tracker",
-      "description": "Automated ETL pipeline that pulls afterschool attendance from OUSD's Tableau dashboards, validates and reshapes it, and publishes aggregate-only CSVs that load into Zoho on a schedule",
+      "description": "Automated ETL pipeline that pulls afterschool attendance from OUSD Tableau dashboards, validates and reshapes it, and publishes aggregate-only CSVs for scheduled Zoho imports",
       "bullets": [
-        "Designed and built an end-to-end Python ETL pipeline (Playwright, pandas, Make) that automates attendance reporting for Safe Passages' Expanded Learning program across Alameda County schools, replacing a manual, error-prone download-and-upload process.",
-        "Automated headless browser extraction of 6 Tableau crosstab reports per run (elementary/middle and high school dashboards, broken out by program, grade, and race), with handling for slow, hanging dashboards.",
-        "Modeled a relational schema (sessions, attendance_by_grade, attendance_by_race) with a composite session key (school_code-session_number), enabling joins across tables in Zoho.",
-        "Built data-quality safeguards into every stage: fail-fast checks for blank cells, duplicate session/date/group keys, and unmapped schools or sessions, plus hand-maintained lookup tables that flag new schools or sessions.",
-        "Deployed the pipeline on GitHub Actions to run daily and publish outputs to a GitHub release, which Zoho imports by URL on a schedule. This removed the need to run anything by hand.",
-        "Kept the system FERPA-conscious by design: only aggregate counts, with no student-level data written at any stage.",
-        "Refactored a legacy pipeline (Tableau and Aeries) into a modular task-folder architecture, where each step reads only from input/ and writes only to its own output/. Documented it with a README so other team members can maintain it.",
-        "Built Zoho Creator import workflows in Deluge, including batch deduplication by pulled_at and scheduled imports."
+        "Built an end-to-end Python ETL pipeline (Playwright, pandas, Makefile) that automates attendance reporting for Safe Passages' Expanded Learning program across Alameda County schools, replacing a manual download-and-upload process.",
+        "Automated headless extraction of 6 Tableau crosstab reports per run (elementary/middle and high school dashboards, broken out by program, grade, and race), with retries for slow or hanging dashboards.",
+        "Modeled a relational schema (sessions, attendance_by_grade, attendance_by_race) with a composite session key (school_code-session_number) so tables can join cleanly in Zoho.",
+        "Added data-quality checks at every stage: fail-fast validation for blank cells, duplicate session/date/group keys, and unmapped schools or sessions, plus lookup tables that flag new schools or sessions.",
+        "Deployed the pipeline on GitHub Actions to run daily and publish outputs to a GitHub release that Zoho imports by URL on a schedule, so nothing has to be run by hand.",
+        "Kept the pipeline FERPA-safe by design: only aggregate counts, with no student-level data written at any stage.",
+        "Refactored a legacy Tableau pipeline into a modular task-folder architecture—each step reads only from input/ and writes only to its own output/—and documented it in a README for other team members.",
+        "Built Zoho Creator import workflows in Deluge with batch deduplication by pulled_at and scheduled imports."
       ]
     },
     {
@@ -68,7 +68,7 @@
         "Secured client data with field-level ePHI/PII tagging, encryption, and team-based permissions.",
         "Automated client intake for an 8+ person team, replacing Excel lookups and copy-paste entry with search pages that match on name and date of birth, prevent duplicate Face Sheets, and prefill downstream forms.",
         "Digitized the paper-based HHIP grant program into auditable Zoho forms and award-letter tracking.",
-        "Built a FERPA-safe Python pipeline that aggregates the latest Aeries data into normalized CSV tables, loaded into Zoho Creator and surfaced in Zoho Analytics dashboards for per-school ADA, demographic trends, and program reporting, used by the CEO and site coordinators.",
+        "Built a FERPA-safe Python ETL pipeline that pulls afterschool attendance from OUSD Tableau dashboards into normalized CSV tables, loaded into Zoho Creator and surfaced in Zoho Analytics for per-school ADA, demographic trends, and program reporting used by the CEO and site coordinators.",
         "Automated weekly America Learns audits for the AmeriCorps cohort, cutting each run from ~1 hr to a few minutes; checks timesheet completeness, data-entry requirements, cohort size, and duplicate students across cohorts, and tracks progress toward enrollment goals."
       ]
     },
